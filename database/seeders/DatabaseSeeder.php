@@ -90,8 +90,8 @@ class DatabaseSeeder extends Seeder
         }
 
         Banner::updateOrCreate(['id' => 1], [
-            'title' => 'FP Silva Instalações Elétricas',
-            'subtitle' => 'Projetos, instalações e manutenção elétrica em Resende - RJ.',
+            'title' => 'Qualidade é o nosso compromisso',
+            'subtitle' => 'Instalação Residencial, Predial e Industrial',
             'button_text' => 'Solicitar orçamento',
             'button_url' => '/orcamento',
             'image_path' => 'site/hero-eletrica-1.jpg',
@@ -100,8 +100,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Banner::updateOrCreate(['id' => 2], [
-            'title' => 'Segurança e eficiência em eletricidade',
-            'subtitle' => 'Atuação residencial, predial e industrial com equipe técnica qualificada.',
+            'title' => 'FP Silva Instalações Elétricas',
+            'subtitle' => 'Projetos, instalações e manutenção elétrica em Resende - RJ.',
             'button_text' => 'Conhecer serviços',
             'button_url' => '/servicos',
             'image_path' => 'site/hero-eletrica-2.jpg',

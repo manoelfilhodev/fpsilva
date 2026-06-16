@@ -10,6 +10,8 @@ const heroSlider = document.querySelector('[data-hero-slider]');
 if (heroSlider) {
   const slides = Array.from(heroSlider.querySelectorAll('.hero-slide'));
   const dots = Array.from(heroSlider.querySelectorAll('[data-hero-dot]'));
+  const prev = heroSlider.querySelector('[data-hero-prev]');
+  const next = heroSlider.querySelector('[data-hero-next]');
   let current = 0;
 
   const showSlide = (index) => {
@@ -21,6 +23,14 @@ if (heroSlider) {
   dots.forEach((dot) => {
     dot.addEventListener('click', () => showSlide(Number(dot.dataset.heroDot)));
   });
+
+  if (prev) {
+    prev.addEventListener('click', () => showSlide(current - 1));
+  }
+
+  if (next) {
+    next.addEventListener('click', () => showSlide(current + 1));
+  }
 
   if (slides.length > 1) {
     setInterval(() => showSlide(current + 1), 6500);

@@ -23,9 +23,14 @@
                     <a class="button button-primary" href="{{ $slide?->button_url ?: route('budget') }}">{{ $slide?->button_text ?: 'Solicitar orçamento' }}</a>
                     <a class="button button-outline" href="{{ route('services') }}">Conheça nossos serviços</a>
                 </div>
+                <a class="scroll-cue" href="#sobre-home" aria-label="Ir para o conteúdo">⌄⌄</a>
             </div>
         </article>
     @endforeach
+    @if($heroSlides->count() > 1)
+        <button class="hero-arrow hero-arrow-prev" type="button" data-hero-prev aria-label="Slide anterior">‹</button>
+        <button class="hero-arrow hero-arrow-next" type="button" data-hero-next aria-label="Próximo slide">›</button>
+    @endif
     @if($heroSlides->count() > 1)
         <div class="hero-dots" aria-label="Slides da página inicial">
             @foreach($heroSlides as $slide)
@@ -35,7 +40,7 @@
     @endif
 </section>
 
-<section class="section">
+<section class="section" id="sobre-home">
     <div class="container split">
         <div class="content-block">
             <span class="eyebrow">A empresa</span>
@@ -86,7 +91,7 @@
     </div>
 </section>
 
-<section class="section clients-section">
+<section class="section clients-section" id="clientes">
     <div class="container">
         <div class="section-title-center">
             <span class="eyebrow">Nossos clientes</span>
@@ -121,7 +126,7 @@
 </section>
 @endif
 
-<section class="section contact-home">
+<section class="section contact-home" id="contato-home">
     <div class="container contact-home-grid">
         <div>
             <span class="eyebrow">Contato</span>

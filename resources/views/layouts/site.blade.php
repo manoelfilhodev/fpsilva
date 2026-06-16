@@ -28,12 +28,22 @@
             </a>
             <nav class="nav-links" aria-label="Menu principal">
                 <a href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
-                <a href="{{ route('about') }}" @if(request()->routeIs('about')) aria-current="page" @endif>Sobre</a>
-                <a href="{{ route('services') }}" @if(request()->routeIs('services')) aria-current="page" @endif>Serviços</a>
+                <a href="{{ route('budget') }}" @if(request()->routeIs('budget')) aria-current="page" @endif>Orçamento</a>
+                <a href="{{ route('home') }}#clientes">Nossos Clientes</a>
                 <a href="{{ route('gallery') }}" @if(request()->routeIs('gallery')) aria-current="page" @endif>Galeria</a>
+                <a href="{{ route('services') }}" @if(request()->routeIs('services')) aria-current="page" @endif>Serviços</a>
+                <a href="{{ route('about') }}" @if(request()->routeIs('about')) aria-current="page" @endif>A Empresa</a>
                 <a href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>Contato</a>
             </nav>
-            <a class="button button-primary" href="{{ route('budget') }}">Orçamento</a>
+            <div class="social-links" aria-label="Redes sociais">
+                <a href="{{ $company?->facebook_url ?: '#' }}" @if($company?->facebook_url) target="_blank" rel="noopener" @endif aria-label="Facebook">f</a>
+                <a href="{{ $company?->instagram_url ?: '#' }}" @if($company?->instagram_url) target="_blank" rel="noopener" @endif aria-label="Instagram">◎</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+                @if($company?->whatsapp)
+                    <a href="https://wa.me/{{ preg_replace('/\D+/', '', $company->whatsapp) }}" target="_blank" rel="noopener" aria-label="WhatsApp">☏</a>
+                @endif
+                <span aria-label="Português">BR</span>
+            </div>
             <button class="menu-toggle" type="button" data-menu-toggle aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
     </header>
