@@ -10,7 +10,7 @@
 <section class="section section-alt">
     <div class="container grid grid-3">
         @foreach($services as $service)
-            <article class="card">
+            <article class="card service-card">
                 @if($service->image_path)<img class="service-image" src="{{ asset('storage/'.$service->image_path) }}" alt="{{ $service->title }}">@endif
                 <div class="card-body"><h3>{{ $service->title }}</h3><p>{{ $service->description }}</p></div>
             </article>

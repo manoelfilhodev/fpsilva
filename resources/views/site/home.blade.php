@@ -31,15 +31,15 @@
     </div>
 </section>
 
-<section class="section section-alt">
+<section class="section section-services">
     <div class="container">
         <div class="section-head">
-            <div><span class="eyebrow">Serviços</span><h2>Soluções elétricas completas</h2></div>
+            <div><span class="eyebrow">Conheça nossos serviços</span><h2>Ótima qualidade em cada serviço</h2></div>
             <p>Atuação residencial, comercial e industrial com foco em segurança, eficiência e acabamento técnico.</p>
         </div>
         <div class="grid grid-3">
             @foreach($services as $service)
-                <article class="card">
+                <article class="card service-card">
                     @if($service->image_path)<img class="service-image" src="{{ asset('storage/'.$service->image_path) }}" alt="{{ $service->title }}">@endif
                     <div class="card-body"><h3>{{ $service->title }}</h3><p>{{ $service->description }}</p></div>
                 </article>
@@ -48,10 +48,10 @@
     </div>
 </section>
 
-<section class="section">
+<section class="section section-gallery">
     <div class="container">
         <div class="section-head">
-            <div><span class="eyebrow">Portfólio</span><h2>Serviços realizados</h2></div>
+            <div><span class="eyebrow">Veja nossa galeria</span><h2>Serviços realizados</h2></div>
             <a class="button button-outline" href="{{ route('gallery') }}">Ver galeria</a>
         </div>
         <div class="grid grid-4">
@@ -61,6 +61,18 @@
         </div>
     </div>
 </section>
+
+@if($company?->google_maps_embed)
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <div><span class="eyebrow">Onde estamos</span><h2>Atendimento em Resende - RJ</h2></div>
+            <p>{{ $company?->address }}</p>
+        </div>
+        <div class="map"><iframe loading="lazy" allowfullscreen src="{{ $company->google_maps_embed }}"></iframe></div>
+    </div>
+</section>
+@endif
 
 <section class="section section-deep">
     <div class="container cta">

@@ -7,9 +7,8 @@
         <div class="content-block"><h2>Conte sobre sua necessidade</h2><p>{{ $intro?->body ?? 'Após o envio, sua solicitação ficará disponível para a equipe no painel. Você também pode continuar a conversa pelo WhatsApp.' }}</p></div>
         <form class="form-card" method="post" action="{{ route('budget.store') }}">
             @csrf
-            @if(session('success'))
-                <div class="alert">{{ session('success') }}</div>
-                @if($company?->whatsapp)<a class="button button-secondary" href="https://wa.me/{{ preg_replace('/\D+/', '', $company->whatsapp) }}" target="_blank" rel="noopener">Continuar pelo WhatsApp</a>@endif
+            @if(session('success') && $company?->whatsapp)
+                <div class="actions" style="margin-top:0; margin-bottom:18px"><a class="button button-secondary" href="https://wa.me/{{ preg_replace('/\D+/', '', $company->whatsapp) }}" target="_blank" rel="noopener">Continuar pelo WhatsApp</a></div>
             @endif
             <div class="form-grid">
                 <label>Nome<input name="name" value="{{ old('name') }}" required>@error('name')<span class="error">{{ $message }}</span>@enderror</label>

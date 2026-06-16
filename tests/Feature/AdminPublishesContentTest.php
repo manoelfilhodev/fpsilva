@@ -24,7 +24,8 @@ class AdminPublishesContentTest extends TestCase
             'subtitle' => 'Texto publicado diretamente do CMS.',
             'body' => 'Este conteúdo veio do painel administrativo.',
             'is_active' => '1',
-        ])->assertRedirect(route('admin.pages.index'));
+        ])->assertRedirect(route('admin.pages.index'))
+            ->assertSessionHas('success', 'Conteúdo atualizado.');
 
         $this->get('/servicos')
             ->assertOk()

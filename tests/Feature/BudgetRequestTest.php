@@ -20,7 +20,8 @@ class BudgetRequestTest extends TestCase
             'message' => 'Preciso de uma avaliação elétrica.',
         ]);
 
-        $response->assertRedirect();
+        $response->assertRedirect()
+            ->assertSessionHas('success', 'Sua solicitação foi enviada com sucesso. Em breve a FP Silva entrará em contato.');
 
         $this->assertDatabaseHas('budget_requests', [
             'name' => 'Cliente Teste',
