@@ -25,7 +25,8 @@ th, td { padding:12px; border-bottom:1px solid var(--line); text-align:left; ver
 th { color:var(--muted); font-size:.86rem; text-transform:uppercase; }
 .thumb { width:76px; height:54px; object-fit:cover; border-radius:6px; background:var(--panel); }
 label { display:grid; gap:7px; color:var(--muted); font-weight:800; }
-input, select, textarea { width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); font:inherit; }
+input:not([type="checkbox"]), select, textarea { width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); font:inherit; }
+input[type="checkbox"] { width:18px; height:18px; margin:0 8px 0 0; vertical-align:middle; accent-color:var(--brand); }
 textarea { min-height:130px; resize:vertical; }
 .field-full { grid-column:1/-1; }
 .alert { padding:12px 14px; margin-bottom:16px; border-radius:var(--radius); background:#e8f7ef; color:#155b34; font-weight:700; }
