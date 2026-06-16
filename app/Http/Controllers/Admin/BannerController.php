@@ -61,7 +61,7 @@ class BannerController extends Controller
             'button_text' => ['nullable', 'string', 'max:80'],
             'button_url' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-            'image' => [$imageRequired ? 'required' : 'nullable', 'image', 'max:3072'],
+            'image' => [$imageRequired ? 'required' : 'nullable', 'image', 'max:2048'],
         ]);
     }
 }

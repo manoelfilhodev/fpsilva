@@ -10,7 +10,7 @@
         <label>Título<input name="title" value="{{ old('title', $pageContent->title) }}"></label>
         <label>Subtítulo<input name="subtitle" value="{{ old('subtitle', $pageContent->subtitle) }}"></label>
         <label class="field-full">Texto<textarea name="body">{{ old('body', $pageContent->body) }}</textarea></label>
-        <label>Imagem<input type="file" name="image" accept="image/*"></label>
+        <label>Imagem<input type="file" name="image" accept="image/jpeg,image/png,image/webp"><small class="help">Use JPG, PNG ou WebP com até 2 MB.</small></label>
         <label><span><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $pageContent->is_active ?? true))> Ativo</span></label>
     </div>
     <div class="actions" style="margin-top:18px">

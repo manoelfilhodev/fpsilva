@@ -15,8 +15,8 @@
         <label class="field-full">Endereço<input name="address" value="{{ old('address', $company->address) }}"></label>
         <label>Instagram<input name="instagram_url" value="{{ old('instagram_url', $company->instagram_url) }}"></label>
         <label>Facebook<input name="facebook_url" value="{{ old('facebook_url', $company->facebook_url) }}"></label>
-        <label>Logo<input type="file" name="logo" accept="image/*"></label>
-        <label>Favicon<input type="file" name="favicon" accept="image/*"></label>
+        <label>Logo<input type="file" name="logo" accept="image/jpeg,image/png,image/webp"><small class="help">Use JPG, PNG ou WebP com até 2 MB.</small></label>
+        <label>Favicon<input type="file" name="favicon" accept="image/png,image/webp,image/x-icon"><small class="help">Use PNG, WebP ou ICO com até 1 MB.</small></label>
         <label class="field-full">Google Maps Embed<textarea name="google_maps_embed">{{ old('google_maps_embed', $company->google_maps_embed) }}</textarea></label>
     </div>
     <div class="actions" style="margin-top:18px"><button class="button button-primary" type="submit">Salvar</button></div>

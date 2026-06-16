@@ -276,6 +276,12 @@ textarea {
   font-size: .9rem;
 }
 
+.help {
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
