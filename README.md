@@ -103,7 +103,7 @@ O site possui meta tags dinâmicas por página, Open Graph, Twitter Card, `robot
 
 ## Tecnologias
 
-- Laravel 11
+- Laravel 12
 - Blade
 - CSS moderno puro
 - SQLite em desenvolvimento
