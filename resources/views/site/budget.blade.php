@@ -1,10 +1,10 @@
 @extends('layouts.site')
 
 @section('content')
-<section class="page-hero"><div class="container"><span class="eyebrow">Orçamento</span><h1>Solicite uma avaliação da FP Silva</h1><p>Preencha o formulário para registrar sua solicitação no painel administrativo.</p></div></section>
+<section class="page-hero"><div class="container"><span class="eyebrow">Orçamento</span><h1>{{ $intro?->title ?? 'Solicite uma avaliação da FP Silva' }}</h1><p>{{ $intro?->subtitle ?? 'Preencha o formulário para registrar sua solicitação no painel administrativo.' }}</p></div></section>
 <section class="section section-alt">
     <div class="container split">
-        <div class="content-block"><h2>Conte sobre sua necessidade</h2><p>Após o envio, sua solicitação ficará disponível para a equipe no painel. Você também pode continuar a conversa pelo WhatsApp.</p></div>
+        <div class="content-block"><h2>Conte sobre sua necessidade</h2><p>{{ $intro?->body ?? 'Após o envio, sua solicitação ficará disponível para a equipe no painel. Você também pode continuar a conversa pelo WhatsApp.' }}</p></div>
         <form class="form-card" method="post" action="{{ route('budget.store') }}">
             @csrf
             @if(session('success'))

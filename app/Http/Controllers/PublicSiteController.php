@@ -37,25 +37,34 @@ class PublicSiteController extends Controller
 
     public function services(): View
     {
+        $intro = $this->content('services', 'intro');
+
         return view('site.services', $this->baseData([
+            'intro' => $intro,
             'services' => Service::where('is_active', true)->orderBy('sort_order')->get(),
-            'seo' => $this->seo('Serviços elétricos | FP Silva', 'Instalações, manutenção, projetos, infraestrutura elétrica, quadros de distribuição e padrão de entrada.'),
+            'seo' => $this->seo($intro?->title ?: 'Serviços elétricos | FP Silva', $intro?->subtitle ?: 'Instalações, manutenção, projetos, infraestrutura elétrica, quadros de distribuição e padrão de entrada.'),
         ]));
     }
 
     public function gallery(): View
     {
+        $intro = $this->content('gallery', 'intro');
+
         return view('site.gallery', $this->baseData([
+            'intro' => $intro,
             'galleryImages' => GalleryImage::where('is_active', true)->orderBy('sort_order')->get(),
-            'seo' => $this->seo('Galeria e portfólio | FP Silva', 'Veja registros de serviços e estruturas elétricas executadas pela FP Silva Instalações Elétricas.'),
+            'seo' => $this->seo($intro?->title ?: 'Galeria e portfólio | FP Silva', $intro?->subtitle ?: 'Veja registros de serviços e estruturas elétricas executadas pela FP Silva Instalações Elétricas.'),
         ]));
     }
 
     public function budget(): View
     {
+        $intro = $this->content('budget', 'intro');
+
         return view('site.budget', $this->baseData([
+            'intro' => $intro,
             'services' => Service::where('is_active', true)->orderBy('sort_order')->get(),
-            'seo' => $this->seo('Solicitar orçamento | FP Silva', 'Solicite um orçamento de instalações ou manutenção elétrica com a FP Silva em Resende - RJ.'),
+            'seo' => $this->seo($intro?->title ?: 'Solicitar orçamento | FP Silva', $intro?->subtitle ?: 'Solicite um orçamento de instalações ou manutenção elétrica com a FP Silva em Resende - RJ.'),
         ]));
     }
 

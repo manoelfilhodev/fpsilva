@@ -11,7 +11,7 @@
         <h1>{{ $banner?->title ?? $homeHero?->title }}</h1>
         <p>{{ $banner?->subtitle ?? $homeHero?->body }}</p>
         <div class="actions">
-            <a class="button button-primary" href="{{ route('budget') }}">Solicitar orçamento</a>
+            <a class="button button-primary" href="{{ $banner?->button_url ?: route('budget') }}">{{ $banner?->button_text ?: 'Solicitar orçamento' }}</a>
             <a class="button button-outline" href="{{ route('services') }}">Ver serviços</a>
         </div>
     </div>

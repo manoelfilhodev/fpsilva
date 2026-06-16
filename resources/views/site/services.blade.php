@@ -1,7 +1,12 @@
 @extends('layouts.site')
 
 @section('content')
-<section class="page-hero"><div class="container"><span class="eyebrow">Serviços</span><h1>Instalações, manutenção e projetos elétricos</h1><p>Serviços para residências, comércios e indústrias em Resende e região.</p></div></section>
+<section class="page-hero"><div class="container"><span class="eyebrow">Serviços</span><h1>{{ $intro?->title ?? 'Instalações, manutenção e projetos elétricos' }}</h1><p>{{ $intro?->subtitle ?? 'Serviços para residências, comércios e indústrias em Resende e região.' }}</p></div></section>
+@if($intro?->body)
+<section class="section">
+    <div class="container content-block"><p>{{ $intro->body }}</p></div>
+</section>
+@endif
 <section class="section section-alt">
     <div class="container grid grid-3">
         @foreach($services as $service)

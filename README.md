@@ -58,6 +58,15 @@ DB_USERNAME=usuario
 DB_PASSWORD=senha
 ```
 
+Há um arquivo de referência para produção:
+
+```bash
+cp .env.production.example .env
+php artisan key:generate
+```
+
+Em produção, preencha `DB_DATABASE`, `DB_USERNAME` e `DB_PASSWORD` com os dados do MySQL da hospedagem antes de rodar as migrations.
+
 ## Admin inicial
 
 O seeder cria o usuário:
@@ -96,6 +105,14 @@ php artisan view:cache
 
 5. Garanta permissão de escrita em `storage` e `bootstrap/cache`.
 6. Altere a senha do administrador inicial.
+
+### Observações para MySQL/HostGator
+
+- Crie o banco MySQL pelo cPanel.
+- Crie um usuário MySQL e associe ao banco com todas as permissões.
+- Use no `.env` o nome completo gerado pela hospedagem, normalmente no formato `usuario_banco` e `usuario_user`.
+- Se o banco estiver no mesmo servidor, `DB_HOST=localhost` ou `127.0.0.1` costuma funcionar; use o host informado pelo provedor caso seja diferente.
+- Rode `php artisan migrate --seed` apenas depois que o `.env` apontar para o MySQL correto.
 
 ## SEO
 

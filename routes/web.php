@@ -33,8 +33,11 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/empresa', [CompanySettingController::class, 'edit'])->name('company.edit');
     Route::put('/empresa', [CompanySettingController::class, 'update'])->name('company.update');
     Route::get('/paginas', [PageContentController::class, 'index'])->name('pages.index');
+    Route::get('/paginas/criar', [PageContentController::class, 'create'])->name('pages.create');
+    Route::post('/paginas', [PageContentController::class, 'store'])->name('pages.store');
     Route::get('/paginas/{pageContent}/editar', [PageContentController::class, 'edit'])->name('pages.edit');
     Route::put('/paginas/{pageContent}', [PageContentController::class, 'update'])->name('pages.update');
+    Route::delete('/paginas/{pageContent}', [PageContentController::class, 'destroy'])->name('pages.destroy');
     Route::resource('servicos', ServiceController::class)->except(['show'])->parameters(['servicos' => 'service'])->names('services');
     Route::resource('galeria', GalleryImageController::class)->except(['show'])->parameters(['galeria' => 'gallery'])->names('gallery');
     Route::resource('banners', BannerController::class)->except(['show']);

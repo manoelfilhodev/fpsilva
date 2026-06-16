@@ -18,14 +18,47 @@ class PageContentController extends Controller
         ]);
     }
 
+    public function create(): View
+    {
+        return view('admin.pages.form', ['pageContent' => new PageContent()]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $this->validated($request);
+        $data['is_active'] = $request->boolean('is_active');
+        $data['image_path'] = ImageUploader::upload($request->file('image'), 'pages');
+
+        PageContent::create($data);
+
+        return redirect()->route('admin.pages.index')->with('success', 'Conteúdo criado.');
+    }
+
     public function edit(PageContent $pageContent): View
     {
-        return view('admin.pages.edit', compact('pageContent'));
+        return view('admin.pages.form', compact('pageContent'));
     }
 
     public function update(Request $request, PageContent $pageContent): RedirectResponse
     {
-        $data = $request->validate([
+        $data = $this->validated($request);
+        $data['is_active'] = $request->boolean('is_active');
+        $data['image_path'] = ImageUploader::upload($request->file('image'), 'pages', $pageContent->image_path);
+        $pageContent->update($data);
+
+        return redirect()->route('admin.pages.index')->with('success', 'Conteúdo atualizado.');
+    }
+
+    public function destroy(PageContent $pageContent): RedirectResponse
+    {
+        $pageContent->delete();
+
+        return back()->with('success', 'Conteúdo removido.');
+    }
+
+    private function validated(Request $request): array
+    {
+        return $request->validate([
             'page' => ['required', 'string', 'max:80'],
             'section' => ['required', 'string', 'max:80'],
             'title' => ['nullable', 'string', 'max:180'],
@@ -33,11 +66,5 @@ class PageContentController extends Controller
             'body' => ['nullable', 'string'],
             'image' => ['nullable', 'image', 'max:2048'],
         ]);
-
-        $data['is_active'] = $request->boolean('is_active');
-        $data['image_path'] = ImageUploader::upload($request->file('image'), 'pages', $pageContent->image_path);
-        $pageContent->update($data);
-
-        return redirect()->route('admin.pages.index')->with('success', 'Conteúdo atualizado.');
     }
 }
