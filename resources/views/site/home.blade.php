@@ -3,7 +3,7 @@
 @section('content')
 @php
     $banner = $banners->first();
-    $heroSlides = $banners->isNotEmpty() ? $banners : collect([$banner]);
+    $heroSlides = $banners->isNotEmpty() ? $banners->take(1) : collect([$banner]);
     $clientColumns = [
         ['TECNOVAL LAMINADOS', 'CONSTRUTORA PLENAPLAN', 'ALERCE CONSTRUÇÕES', 'MSE ENGENHARIA', 'NELBEM EMPREENDIMENTOS', 'HABITAT ARQUITETURA', 'RCR AMBIENTAL', 'MESSIAS CONSTRUTORA', 'LECY TAVARES CONSTRUTORA', 'SANKYU LOGISTICS'],
         ['TACHI-S BRASIL', 'GROUPE SEB', 'CARDÃO COMÉRCIO', 'BIMBO', 'IDÉIA ENGENHARIA', 'LOJAS HAVAN', 'INOVA EMPREENDIMENTO', 'MAGAZINE LUIZA', 'CASA DE CHOCOLATE', 'LOJAS ED+'],
