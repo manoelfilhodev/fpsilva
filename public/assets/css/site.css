@@ -123,14 +123,33 @@ img { display: block; max-width: 100%; }
 .hero {
   position: relative;
   min-height: 100vh;
-  display: grid;
-  align-items: end;
   color: #fff;
   isolation: isolate;
   background: var(--deep);
 }
 
-.hero::before {
+.hero-slider {
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: end;
+  min-height: 100vh;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .65s ease, visibility .65s ease;
+}
+
+.hero-slide.active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-slide::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -138,7 +157,7 @@ img { display: block; max-width: 100%; }
   background: var(--hero-image, linear-gradient(120deg, var(--deep), var(--deep-2))) center/cover no-repeat;
 }
 
-.hero::after {
+.hero-slide::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -149,6 +168,29 @@ img { display: block; max-width: 100%; }
 }
 
 .hero-inner { padding: 150px 0 72px; }
+
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 5;
+  display: flex;
+  gap: 9px;
+  transform: translateX(-50%);
+}
+
+.hero-dots button {
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .24);
+  cursor: pointer;
+}
+
+.hero-dots button.active {
+  background: #fff;
+}
 
 .eyebrow {
   color: var(--brand);
@@ -213,6 +255,17 @@ h3 {
   align-items: end;
   gap: 24px;
   margin-bottom: 34px;
+}
+
+.section-title-center {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.section-title-center h2 {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
 .section-head h2,
@@ -295,6 +348,105 @@ h3 {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, .82);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .16);
+}
+
+.parallax-strip {
+  min-height: 320px;
+  display: grid;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  background:
+    linear-gradient(rgba(0, 0, 0, .48), rgba(0, 0, 0, .48)),
+    var(--strip-image) center / cover fixed no-repeat;
+}
+
+.parallax-strip h2 {
+  max-width: 860px;
+  margin: 0 auto;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.clients-section {
+  background: #fff;
+}
+
+.client-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.client-columns ul {
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  list-style: none;
+  background: var(--panel);
+}
+
+.client-columns li {
+  padding: 5px 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.client-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  align-items: center;
+}
+
+.client-logo {
+  display: grid;
+  place-items: center;
+  min-height: 118px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 33, 43, .06);
+}
+
+.client-logo img {
+  max-height: 86px;
+  object-fit: contain;
+}
+
+.contact-home {
+  color: #fff;
+  background: #252525;
+}
+
+.contact-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(320px, 1.05fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.contact-home h2 {
+  margin: 8px 0 20px;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.contact-list {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-list p {
+  margin: 0;
+  color: rgba(255, 255, 255, .78);
+}
+
+.contact-list strong {
+  color: #fff;
 }
 
 .page-hero {
@@ -484,7 +636,8 @@ textarea {
 @media (max-width: 640px) {
   .container { width: min(100% - 24px, var(--container)); }
   .brand img { width: 132px; }
-  .hero { min-height: auto; }
+  .hero { min-height: 620px; }
+  .hero-slide { min-height: 620px; }
   .hero-inner,
   .page-hero { padding: 122px 0 44px; }
   .hero h1,
@@ -493,7 +646,16 @@ textarea {
   .section-head { display: block; }
   .grid-3,
   .grid-4,
-  .form-grid { grid-template-columns: 1fr; }
+  .form-grid,
+  .client-columns,
+  .client-logo-grid,
+  .contact-home-grid { grid-template-columns: 1fr; }
   .media-frame img { height: 300px; }
   .cta { padding: 34px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none;
+  }
 }

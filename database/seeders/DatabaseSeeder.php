@@ -65,14 +65,14 @@ class DatabaseSeeder extends Seeder
 
         $services = [
             ['Instalações elétricas residenciais', 'Projetos e execuções para casas, apartamentos e reformas.', 'home', 'site/servico-residencial.png'],
-            ['Instalações elétricas comerciais', 'Estrutura elétrica para lojas, escritórios, galpões e empresas.', 'building', 'site/hero-eletrica-2.jpg'],
-            ['Instalações elétricas industriais', 'Soluções para ambientes produtivos com maior demanda técnica.', 'factory', 'site/servico-industrial.jpg'],
-            ['Manutenção elétrica preventiva e corretiva', 'Diagnóstico, correção de falhas e prevenção de paradas.', 'tool', 'site/servico-manutencao.jpg'],
-            ['Projetos elétricos', 'Planejamento técnico para baixa, média e alta tensão.', 'file', 'site/banner-instalacoes.jpg'],
-            ['Infraestrutura elétrica', 'Eletrocalhas, eletrodutos, cabeamento e distribuição.', 'zap', 'site/servico-eletrica.jpg'],
-            ['Quadros de distribuição', 'Montagem, organização, identificação e adequações.', 'panel', 'site/portfolio-01.png'],
-            ['Padrão de entrada', 'Adequação de entrada de energia conforme necessidade do imóvel.', 'plug', 'site/portfolio-02.png'],
-            ['Iluminação e adequações elétricas', 'Melhorias, modernização e ajustes para segurança e eficiência.', 'lightbulb', 'site/portfolio-03.png'],
+            ['Projeto, instalação e laudo SPDA', 'Soluções para proteção contra descargas atmosféricas com documentação técnica.', 'zap', 'site/servico-eletrica.jpg'],
+            ['Instalação residencial, predial e industrial', 'Execução elétrica para obras, reformas e ambientes produtivos.', 'factory', 'site/servico-industrial.jpg'],
+            ['Projetos elétricos', 'Planejamento técnico para baixa, média e alta tensão.', 'file', 'site/servico-manutencao.jpg'],
+            ['Manutenção em baixa e média tensão', 'Diagnóstico, correção de falhas e prevenção de paradas.', 'tool', 'site/banner-instalacoes.jpg'],
+            ['Projeto e instalação de padrão de entrada', 'Adequação de entrada de energia conforme necessidade do imóvel.', 'plug', 'site/portfolio-02.png'],
+            ['Projeto e instalação de medição agrupada', 'Organização de medição e distribuição para condomínios e empreendimentos.', 'panel', 'site/portfolio-01.png'],
+            ['Projeto e instalação de subestação', 'Infraestrutura elétrica para demandas de maior porte.', 'building', 'site/hero-eletrica-2.jpg'],
+            ['Usinas solares', 'Infraestrutura e adequações elétricas para geração solar.', 'sun', 'site/portfolio-03.png'],
         ];
 
         foreach ($services as $index => [$title, $description, $icon, $imagePath]) {
@@ -97,6 +97,16 @@ class DatabaseSeeder extends Seeder
             'image_path' => 'site/hero-eletrica-1.jpg',
             'is_active' => true,
             'sort_order' => 1,
+        ]);
+
+        Banner::updateOrCreate(['id' => 2], [
+            'title' => 'Segurança e eficiência em eletricidade',
+            'subtitle' => 'Atuação residencial, predial e industrial com equipe técnica qualificada.',
+            'button_text' => 'Conhecer serviços',
+            'button_url' => '/servicos',
+            'image_path' => 'site/hero-eletrica-2.jpg',
+            'is_active' => true,
+            'sort_order' => 2,
         ]);
 
         foreach (range(1, 8) as $index) {
@@ -137,6 +147,12 @@ class DatabaseSeeder extends Seeder
             'legacy/Repositorio/8487/Publicacoes/285138/Capturadetela2022-05-04161257.png' => 'portfolio-06.png',
             'legacy/Repositorio/8487/Publicacoes/285138/Designsemnome13.jpg' => 'portfolio-07.jpg',
             'legacy/Repositorio/8487/Publicacoes/285138/Designsemnome12.jpg' => 'portfolio-08.jpg',
+            'legacy/Repositorio/8487/Slides/bad338ec-6.png' => 'client-01.png',
+            'legacy/Repositorio/8487/Slides/8c2e265e-3.png' => 'client-02.png',
+            'legacy/Repositorio/8487/Slides/09b72f09-2.png' => 'client-03.png',
+            'legacy/Repositorio/8487/Conteudos/43747/1603374044267.jpg' => 'client-04.jpg',
+            'legacy/Repositorio/8487/Slides/dbf9f74a-9.png' => 'client-05.png',
+            'legacy/Repositorio/8487/Slides/2ea8342c-d.png' => 'client-06.png',
         ];
 
         foreach ($images as $source => $filename) {

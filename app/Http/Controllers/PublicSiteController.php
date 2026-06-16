@@ -21,7 +21,7 @@ class PublicSiteController extends Controller
             'banners' => Banner::where('is_active', true)->orderBy('sort_order')->get(),
             'homeHero' => $this->content('home', 'hero'),
             'about' => $this->content('home', 'about'),
-            'services' => Service::where('is_active', true)->orderBy('sort_order')->limit(6)->get(),
+            'services' => Service::where('is_active', true)->orderBy('sort_order')->limit(9)->get(),
             'galleryImages' => GalleryImage::where('is_active', true)->orderBy('sort_order')->limit(8)->get(),
             'seo' => $this->seo('FP Silva Instalações Elétricas | Resende - RJ', 'Instalações elétricas residenciais, comerciais e industriais em Resende - RJ. Solicite orçamento com a FP Silva.'),
         ]));
